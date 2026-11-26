@@ -1,0 +1,25 @@
+{
+  "versao": 1,
+  "usuarios": [
+    {
+      "id": "take",
+      "criado_em": "2026-11-26T02:59:54.004Z",
+      "token_v": 1,
+      "nome": "Take",
+      "email": "taka.ichikihara@gmail.com",
+      "papel": "admin",
+      "senha_hash": "scrypt$16384$8$1$AT5rL5pxs9k5Qje8toKEnQ==$QMuEEoMSb1V3CArr4FfVJBSq2qk97reUxrTHhLya5EmmxmNJBDtLIlaJSZLfxQi8sy8wUEMB7v6i3ve0qjodeQ==",
+      "reset": null
+    },
+    {
+      "id": "jess",
+      "criado_em": "2026-11-26T02:59:54.074Z",
+      "token_v": 1,
+      "nome": "Jess",
+      "email": "jliandrocosta@gmail.com",
+      "papel": "membro",
+      "senha_hash": "scrypt$16384$8$1$ODv++407BnDzXbzYFuWOfg==$CKpWr8gz/3H9ndDzPSuco1FHESaFmr1yxRVshndK8XYdYzLDBXDEDMge15TDZrlKN5VNzZhaZOff5sEqATrryg==",
+      "reset": null
+    }
+  ]
+}

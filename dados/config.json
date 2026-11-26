@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "campos": {
+    "TMDB_TOKEN": {
+      "cifrado": {
+        "iv": "OxUxycC/ZSPIPeCA",
+        "tag": "X8Wox53Iv9/3qxARd+QQNg==",
+        "dado": "9wKV9eZ5z+kIhwXeRXhdOHLWmNAAa7WgmzM0WwUDGc4e+PmBbzBMwkd1LBDVGAsbMYsaa5EHe0JtYvX1VduoIJSQUkQksGwLWkblSTnZxGZcTB1ZQlguajw4Ld+4FQpLyh+G9PpUCldN71KUz6KPnF8PzesHFILqAbQ4LgiOY6KU1Qi3vmLxAlTvnbDtz66H6loGR1IP4hhyQlq4lKbz+M7+VNZkIm7CX7oSJ4NWcN+AHVmDj30YqwTy0A8nd9DCqhRrr3k0JD4L++RV+FPaQcESsGt8WzLdDjDjwbcFd0DWWe7Oqj2Q5bzN4X86sPxMOfmADw=="
+      },
+      "atualizado_em": "2026-11-26T02:59:54.150Z",
+      "atualizado_por": "take"
+    },
+    "RESEND_API_KEY": {
+      "cifrado": {
+        "iv": "TS4vS0vLV5qwQOIv",
+        "tag": "uGJSFq4X6Es01uATbFnpPQ==",
+        "dado": "idzfRahnDhOt0sXTDWK5cko9JBl6BWYK2axmhBaHHvDxINjN"
+      },
+      "atualizado_em": "2026-11-26T02:59:54.150Z",
+      "atualizado_por": "take"
+    },
+    "EMAIL_FROM": {
+      "valor": "Diário de Cinema <onboarding@resend.dev>",
+      "atualizado_em": "2026-11-26T02:59:54.150Z",
+      "atualizado_por": "take"
+    },
+    "EMAIL_RESET_PARA": {
+      "valor": "taka.ichikihara@gmail.com",
+      "atualizado_em": "2026-11-26T02:59:54.150Z",
+      "atualizado_por": "take"
+    }
+  }
+}

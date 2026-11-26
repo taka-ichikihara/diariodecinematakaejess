@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar nova senha · Diário de Cinema</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Inter:wght@400;600;700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  form{width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px}
+  .logo{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:32px;letter-spacing:-.02em;line-height:1}
+  .logo small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:13px;letter-spacing:.3em;color:#8c8c8c;margin-top:8px}
+  h1{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:30px;margin:16px 0 0}
+  label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#b3b3b3}
+  input{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px;color:#fff;font-size:18px;padding:16px;font-family:inherit}
+  button{background:#fff;color:#000;border:0;border-radius:8px;padding:18px;font-weight:800;font-size:18px;font-family:inherit;cursor:pointer}
+  #msg{min-height:24px;font-size:16px}
+</style>
+</head>
+<body>
+<form id="form">
+  <div class="logo">DIÁRIO DE CINEMA<small>TAKA &amp; JESS</small></div>
+  <h1>Criar nova senha</h1>
+  <label>Nova senha<input type="password" id="senha" minlength="8" required autocomplete="new-password"></label>
+  <label>Confirmar nova senha<input type="password" id="confirma" minlength="8" required autocomplete="new-password"></label>
+  <button type="submit">Salvar e entrar</button>
+  <div id="msg" role="status"></div>
+</form>
+<script type="module">
+  import { api } from '/js/api.js';
+  const q = new URLSearchParams(location.search);
+  const msg = document.getElementById('msg');
+  document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const senha = document.getElementById('senha').value;
+    if (senha !== document.getElementById('confirma').value) { msg.textContent = 'As senhas não são iguais.'; return; }
+    try {
+      await api.redefinirSenha(q.get('u'), q.get('t'), senha);
+      msg.textContent = 'Senha criada! Entrando…';
+      setTimeout(() => { location.href = '/'; }, 800);
+    } catch (erro) { msg.textContent = erro.message; }
+  });
+</script>
+</body>
+</html>

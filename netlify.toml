@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  # Commits que só mudam dados/ (feitos pelo próprio site) não refazem o deploy
+  ignore = "bash scripts/netlify-ignorar.sh"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Segurança básica para todas as páginas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
