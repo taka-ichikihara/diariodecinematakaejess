@@ -279,6 +279,155 @@
       "atualizado_por": "take",
       "excluido_em": null,
       "excluido_por": null
+    },
+    {
+      "id": "9e4e3395-1232-45c7-ab26-9cbf71d2aa6d",
+      "tipo": "filme",
+      "titulo": "Interestelar",
+      "titulo_original": "Interstellar",
+      "ano": 2014,
+      "tmdb_id": 157336,
+      "tmdb_tipo": "movie",
+      "duracao_min": 169,
+      "temporadas_total": null,
+      "episodios_total": null,
+      "status_serie": null,
+      "pais_origem": [
+        "US"
+      ],
+      "idioma_original": "en",
+      "poster": "https://image.tmdb.org/t/p/w500/tR1XVa5bxgdh2bRw2u0DzrgkO2l.jpg",
+      "fundo": "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+      "sinopse": "As reservas naturais da Terra estão chegando ao fim e um grupo de astronautas recebe a missão de verificar possíveis planetas para receberem a população mundial, possibilitando a continuação da espécie. Cooper é chamado para liderar o grupo e aceita a missão sabendo que pode nunca mais ver os filhos. Ao lado de Brand, Jenkins e Doyle, ele seguirá em busca de um novo lar.",
+      "frase_marcante": "Ninguém acreditou em mim, masceu sabia que você voltaria",
+      "generos": [
+        "Aventura",
+        "Drama",
+        "Ficção científica"
+      ],
+      "subgeneros": [],
+      "plataforma": "Amazon Prime Video",
+      "plataformas_sugeridas": [
+        "Amazon Prime Video",
+        "HBO Max"
+      ],
+      "quem_escolheu": "take",
+      "creditos": {
+        "autor": [
+          {
+            "nome": "Jonathan Nolan",
+            "funcao": "Roteiro",
+            "tmdb_id": 527
+          },
+          {
+            "nome": "Christopher Nolan",
+            "funcao": "Roteiro",
+            "tmdb_id": 525
+          }
+        ],
+        "baseado_em_livro": false,
+        "direcao": [
+          {
+            "nome": "Christopher Nolan",
+            "tmdb_id": 525
+          }
+        ],
+        "elenco": [
+          {
+            "nome": "Matthew McConaughey",
+            "personagem": "Cooper",
+            "foto": "https://image.tmdb.org/t/p/w185/lCySuYjhXix3FzQdS4oceDDrXKI.jpg",
+            "tmdb_id": 10297
+          },
+          {
+            "nome": "Anne Hathaway",
+            "personagem": "Brand",
+            "foto": "https://image.tmdb.org/t/p/w185/s6tflSD20MGz04ZR2R1lZvhmC4Y.jpg",
+            "tmdb_id": 1813
+          },
+          {
+            "nome": "Michael Caine",
+            "personagem": "Professor Brand",
+            "foto": "https://image.tmdb.org/t/p/w185/bVZRMlpjTAO2pJK6v90buFgVbSW.jpg",
+            "tmdb_id": 3895
+          },
+          {
+            "nome": "Jessica Chastain",
+            "personagem": "Murph",
+            "foto": "https://image.tmdb.org/t/p/w185/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
+            "tmdb_id": 83002
+          },
+          {
+            "nome": "Casey Affleck",
+            "personagem": "Tom",
+            "foto": "https://image.tmdb.org/t/p/w185/304ilSygaCRWykoBWAL67TOw8g9.jpg",
+            "tmdb_id": 1893
+          },
+          {
+            "nome": "Wes Bentley",
+            "personagem": "Doyle",
+            "foto": "https://image.tmdb.org/t/p/w185/voD93lzFZrr9xfAggwFcPRBi84i.jpg",
+            "tmdb_id": 8210
+          },
+          {
+            "nome": "Topher Grace",
+            "personagem": "Getty",
+            "foto": "https://image.tmdb.org/t/p/w185/89sF57Br5lq8nrepS7HLzJ41QD1.jpg",
+            "tmdb_id": 17052
+          },
+          {
+            "nome": "Mackenzie Foy",
+            "personagem": "Murph (10 Yrs.)",
+            "foto": "https://image.tmdb.org/t/p/w185/gW9BdiA9eooBWa5bzHWkV7rbTa8.jpg",
+            "tmdb_id": 851784
+          },
+          {
+            "nome": "Ellen Burstyn",
+            "personagem": "Murph (older)",
+            "foto": "https://image.tmdb.org/t/p/w185/zGihSIVRzwmCqilnA4PmNM4C2RT.jpg",
+            "tmdb_id": 9560
+          },
+          {
+            "nome": "John Lithgow",
+            "personagem": "Donald",
+            "foto": "https://image.tmdb.org/t/p/w185/ajfuBSm1HuVqFJlbTmAlza62Xxr.jpg",
+            "tmdb_id": 12074
+          },
+          {
+            "nome": "Bill Irwin",
+            "personagem": "TARS (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/bAV5qsljgiHQkn3QluB5clVYC13.jpg",
+            "tmdb_id": 58549
+          },
+          {
+            "nome": "David Gyasi",
+            "personagem": "Romilly",
+            "foto": "https://image.tmdb.org/t/p/w185/1382u2e4jiGhuDKgeK9UZtXXqfh.jpg",
+            "tmdb_id": 55411
+          }
+        ]
+      },
+      "notas": {
+        "take": 10,
+        "jess": 8,
+        "casal": 5
+      },
+      "comentarios": {
+        "take": "Esse filme foi baseado em física quântica então eu gosto muito do assunto, trilha sonora perfeita!",
+        "jess": "Um filme que mostra pra além de qualquer energia o que pode fazer a ligação de amor entre pai e filho."
+      },
+      "temporadas": [],
+      "tags": [
+        "Filme do ano",
+        "Trilha sonora",
+        "Chorei"
+      ],
+      "criado_em": "2026-11-26T04:21:27.438Z",
+      "criado_por": "jess",
+      "atualizado_em": "2026-11-26T04:21:27.438Z",
+      "atualizado_por": "jess",
+      "excluido_em": null,
+      "excluido_por": null
     }
   ]
 }
