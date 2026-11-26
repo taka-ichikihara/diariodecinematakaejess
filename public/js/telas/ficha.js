@@ -28,16 +28,16 @@ export default async function ficha(ctx) {
 
   const f = {
     ...base,
-    minha: base.notas?.[eu] ?? null,
+    nTake: base.notas?.take ?? null,
+    nJess: base.notas?.jess ?? null,
     casal: base.notas?.casal ?? null,
     comentario: base.comentarios?.[eu] ?? '',
     tags: [...(base.tags || [])],
     temporadas: (base.temporadas || []).map((t) => ({
       numero: t.numero, nome: t.nome ?? null, episodios: t.episodios ?? null,
-      minha: t.notas?.[eu] ?? null, casal: t.notas?.casal ?? null, dele: t.notas?.[outro(eu)] ?? null,
+      take: t.notas?.take ?? null, jess: t.notas?.jess ?? null, casal: t.notas?.casal ?? null,
     })),
   };
-  const notaOutro = base.notas?.[outro(eu)] ?? null;
 
   // ---------- Partes do formulário ----------
   const blocoTemporadas = el('div', { class: 'pilha' });
@@ -45,7 +45,7 @@ export default async function ficha(ctx) {
     el('h2', { class: 'h3' }, 'Notas por temporada'),
     el('p', { class: 'mudo', style: 'margin:0;font-size:15px' }, 'Opcional. A nota da série inteira fica lá em cima.'),
     blocoTemporadas,
-    el('button', { type: 'button', class: 'btn sec', onclick: () => { f.temporadas.push({ numero: (f.temporadas.at(-1)?.numero || 0) + 1, minha: null, casal: null, dele: null }); desenharTemporadas(); } }, '+ Temporada'));
+    el('button', { type: 'button', class: 'btn sec', onclick: () => { f.temporadas.push({ numero: (f.temporadas.at(-1)?.numero || 0) + 1, take: null, jess: null, casal: null }); desenharTemporadas(); } }, '+ Temporada'));
 
   const opcoesNota = [['', '–'], ...Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)])];
   const opcoesCasal = [['', '–'], ...Array.from({ length: 10 }, (_, i) => { const v = (i + 1) / 2; return [String(v), `${String(v).replace('.', ',')} ★`]; })];
@@ -53,9 +53,10 @@ export default async function ficha(ctx) {
     opcoes.map(([v, t]) => el('option', { value: v }, t)));
 
   function desenharTemporadas() {
-    blocoTemporadas.replaceChildren(...f.temporadas.map((t) => el('div', { class: 'temporada', style: 'grid-template-columns:52px 1fr 1fr' },
+    const ordem = [eu, outro(eu)];
+    blocoTemporadas.replaceChildren(...f.temporadas.map((t) => el('div', { class: 'temporada', style: 'grid-template-columns:44px repeat(3,minmax(0,1fr));gap:8px' },
       el('span', { class: 'tn' }, `T${t.numero}`),
-      el('label', { class: 'campo' }, el('span', { style: 'font-size:13px' }, `Sua nota${t.dele ? ` · ${nomeDe(outro(eu))}: ${t.dele}` : ''}`), select(opcoesNota, t.minha, `Sua nota na temporada ${t.numero}`, (v) => { t.minha = v; })),
+      ordem.map((quem) => el('label', { class: 'campo' }, el('span', { style: 'font-size:13px' }, nomeDe(quem)), select(opcoesNota, t[quem], `Nota ${quem === 'jess' ? 'da Jess' : 'do Take'} na temporada ${t.numero}`, (v) => { t[quem] = v; }))),
       el('label', { class: 'campo' }, el('span', { style: 'font-size:13px' }, 'Casal'), select(opcoesCasal, t.casal, `Nota do casal na temporada ${t.numero}`, (v) => { t.casal = v; })))));
   }
   desenharTemporadas();
@@ -139,10 +140,10 @@ export default async function ficha(ctx) {
         direcao: lista(iDirecao.value).map((nome) => ({ nome, ...((f.creditos?.direcao || []).find((p) => p.nome === nome)?.tmdb_id ? { tmdb_id: f.creditos.direcao.find((p) => p.nome === nome).tmdb_id } : {}) })),
         elenco: f.creditos?.elenco || [],
       },
-      notas: { [eu]: f.minha, casal: f.casal },
+      notas: { take: f.nTake, jess: f.nJess, casal: f.casal },
       comentarios: { [eu]: comentario.value.trim() || null },
       temporadas: ['serie', 'dorama'].includes(f.tipo)
-        ? f.temporadas.map((t) => ({ numero: t.numero, nome: t.nome, episodios: t.episodios, notas: { [eu]: t.minha, casal: t.casal } }))
+        ? f.temporadas.map((t) => ({ numero: t.numero, nome: t.nome, episodios: t.episodios, notas: { take: t.take, jess: t.jess, casal: t.casal } }))
         : [],
     };
   }
@@ -182,11 +183,11 @@ export default async function ficha(ctx) {
       el('h2', { class: 'h3' }, 'Tipo'),
       segmentado([['filme', 'Filme'], ['serie', 'Série'], ['dorama', 'Dorama'], ['animacao', 'Animação']], f.tipo, (v) => { f.tipo = v || f.tipo; mostrarTemporadas(); }, 'Tipo')),
 
-    el('section', { class: 'pilha g12' },
+    [eu, outro(eu)].map((quem) => el('section', { class: 'pilha g12' },
       el('div', { class: 'linha', style: 'justify-content:space-between' },
-        el('h2', { class: 'h3' }, `Sua nota, ${nomeDe(eu)}`),
-        el('span', { class: 'mudo', style: 'font-size:15px' }, notaOutro ? `${nomeDe(outro(eu))} deu ${notaOutro}` : (outro(eu) === 'jess' ? 'A Jess dá a dela depois' : 'O Take dá a dele depois'))),
-      seletorNota(f.minha, (v) => { f.minha = v; }, `Sua nota, ${nomeDe(eu)}`)),
+        el('h2', { class: 'h3' }, quem === eu ? `Sua nota, ${nomeDe(quem)}` : `Nota ${quem === 'jess' ? 'da Jess' : 'do Take'}`),
+        quem !== eu ? el('span', { class: 'mudo', style: 'font-size:14px' }, 'Pode deixar em branco') : null),
+      seletorNota(quem === 'take' ? f.nTake : f.nJess, (v) => { if (quem === 'take') f.nTake = v; else f.nJess = v; }, `Nota ${quem === 'jess' ? 'da Jess' : 'do Take'}`))),
 
     el('section', { class: 'pilha g8' },
       el('h2', { class: 'h3' }, 'Nota do casal'),

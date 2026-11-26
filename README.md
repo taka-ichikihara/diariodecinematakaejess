@@ -79,7 +79,7 @@ Clique na sua foto → *Settings* → *Developer settings* → *Personal access 
   - série asiática → dorama
   - série animada e anime → série
 - **Notas:** Take e Jess de 1 a 10. Casal de 0,5 a 5 estrelas: tocar na estrela marca cheia, tocar de novo marca meia, mais uma vez limpa.
-- **Cada um edita só a própria nota e o próprio comentário.** A nota do casal e a ficha da obra, os dois editam.
+- **Notas:** quem estiver com o celular pode dar a nota dos dois (Take, Jess e casal). **Comentário:** cada um edita só o próprio.
 - **Séries e doramas:** as mesmas 3 notas, para a série inteira e por temporada.
 - **Autor:** se a obra é baseada em livro ou HQ, aparece o autor; senão, o roteiro (filmes) ou a criação (séries).
 - **Data de cadastro:** é salva, mas não aparece. Só serve para a fileira "Adicionados por último".

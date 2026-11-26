@@ -101,11 +101,15 @@ test('Take cadastra um filme com a própria nota e a do casal', async () => {
   idFilme = r.dados.obra.id;
 });
 
-test('Take não consegue dar a nota da Jess', async () => {
+test('quem está com o celular pode dar a nota dos dois', async () => {
   const r = await chamar(obras, 'PATCH', `/api/obras/${idFilme}`, { token: tokenTake, corpo: { notas: { jess: 3 } } });
-  assert.equal(r.status, 403);
-  const r2 = await chamar(obras, 'POST', '/api/obras', { token: tokenTake, corpo: { titulo: 'X', notas: { jess: 5 } } });
-  assert.equal(r2.status, 403);
+  assert.equal(r.status, 200);
+  assert.equal(r.dados.obra.notas.jess, 3);
+  const r2 = await chamar(obras, 'POST', '/api/obras', { token: tokenTake, corpo: { titulo: 'X', notas: { take: 7, jess: 5 } } });
+  assert.equal(r2.status, 201);
+  assert.deepEqual([r2.dados.obra.notas.take, r2.dados.obra.notas.jess], [7, 5]);
+  await chamar(obras, 'DELETE', `/api/obras/${r2.dados.obra.id}`, { token: tokenTake });
+  await chamar(obras, 'DELETE', `/api/obras/${r2.dados.obra.id}?definitivo=1`, { token: tokenTake });
 });
 
 test('notas fora do intervalo são recusadas', async () => {
@@ -159,7 +163,8 @@ test('série recebe notas por temporada e da série inteira', async () => {
   assert.deepEqual(t[1].notas, { take: 9, jess: null, casal: 4 });
   assert.equal(t[0].episodios, 7);
   const r3 = await chamar(obras, 'PATCH', `/api/obras/${idSerie}`, { token: tokenTake, corpo: { temporadas: [{ numero: 1, notas: { jess: 8 } }] } });
-  assert.equal(r3.status, 403);
+  assert.equal(r3.status, 200);
+  assert.equal(r3.dados.obra.temporadas[0].notas.jess, 8);
 });
 
 test('lixeira: mover, sumir da lista, restaurar e apagar de vez', async () => {

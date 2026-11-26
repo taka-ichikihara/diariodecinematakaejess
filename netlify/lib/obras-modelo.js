@@ -154,18 +154,17 @@ export function obraVazia(usuario) {
 }
 
 /**
- * Aplica notas, comentários e temporadas respeitando a regra:
- * cada um muda só a própria nota/comentário; a nota do casal é dos dois.
+ * Aplica notas, comentários e temporadas.
+ * Notas (Take, Jess e casal): qualquer um dos dois pode dar, porque quem está com o celular
+ * preenche a dos dois. Comentário: cada um só edita o próprio.
  */
 export function aplicarNotas(obra, entrada, usuario) {
   const eu = usuario.id;
-  const proibido = (dono) => dono !== eu && dono !== 'casal';
 
   if (entrada.notas !== undefined) {
     if (!entrada.notas || typeof entrada.notas !== 'object') throw new HttpErro(400, 'Campo "notas" inválido.');
     for (const [dono, valor] of Object.entries(entrada.notas)) {
       if (!(dono in obra.notas)) throw new HttpErro(400, `Nota desconhecida: ${dono}.`);
-      if (proibido(dono)) throw new HttpErro(403, 'Cada um edita só a própria nota.');
       obra.notas[dono] = dono === 'casal' ? notaCasal(valor) : notaIndividual(valor, `nota de ${dono}`);
     }
   }
@@ -194,7 +193,6 @@ export function aplicarNotas(obra, entrada, usuario) {
       if (t.notas) {
         for (const [dono, valor] of Object.entries(t.notas)) {
           if (!(dono in alvo.notas)) throw new HttpErro(400, `Nota desconhecida: ${dono}.`);
-          if (proibido(dono)) throw new HttpErro(403, 'Cada um edita só a própria nota.');
           alvo.notas[dono] = dono === 'casal' ? notaCasal(valor) : notaIndividual(valor, `nota de ${dono}`);
         }
       }

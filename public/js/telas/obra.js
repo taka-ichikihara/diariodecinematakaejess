@@ -117,10 +117,13 @@ export default async function obraTela(ctx) {
       placarBox,
 
       // Nota rápida
-      el('details', { class: 'mais', open: o.notas[eu] === null || o.notas[eu] === undefined },
-        el('summary', {}, o.notas[eu] ? 'Mudar a sua nota ou a do casal' : `Dar a sua nota, ${nomeDe(eu)}`),
+      el('details', { class: 'mais', open: !o.notas.take || !o.notas.jess },
+        el('summary', {}, o.notas.take && o.notas.jess ? 'Mudar as notas' : 'Dar as notas'),
         el('div', { class: 'pilha g16', style: 'padding-bottom:8px' },
-          seletorNota(o.notas[eu], (v) => mudar({ notas: { [eu]: v } }), `Sua nota, ${nomeDe(eu)}`),
+          [eu, outro(eu)].map((quem) => [
+            el('span', { class: 'rot' }, quem === eu ? `Sua nota, ${nomeDe(quem)}` : `Nota ${quem === 'jess' ? 'da Jess' : 'do Take'}`),
+            seletorNota(o.notas[quem], (v) => mudar({ notas: { [quem]: v } }), `Nota ${quem === 'jess' ? 'da Jess' : 'do Take'}`),
+          ]),
           el('span', { class: 'rot' }, 'Nota do casal'),
           seletorEstrelas(o.notas.casal, (v) => mudar({ notas: { casal: v } }), { tamanho: 40 }))),
 
