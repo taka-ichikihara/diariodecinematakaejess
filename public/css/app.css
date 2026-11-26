@@ -241,3 +241,11 @@ details.mais[open] summary::after { content: ' –'; }
 .mini-barra .tr i { display: block; height: 100%; }
 .progresso { height: 6px; background: var(--sup2); border-radius: 3px; overflow: hidden; }
 .progresso i { display: block; height: 100%; background: var(--branco); transition: width .3s; }
+
+/* Preenchimento automático do navegador: mantém o campo escuro */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #1a1a1a inset;
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 9999s ease-out;
+}

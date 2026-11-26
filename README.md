@@ -17,7 +17,7 @@ Em *Site configuration → Environment variables*:
 
 | Variável | Valor |
 |---|---|
-| `GITHUB_REPO_DADOS` | `taka-ichikihara/diariodecinematakaekess` |
+| `GITHUB_REPO_DADOS` | `taka-ichikihara/diariodecinematakaejess` |
 | `GITHUB_TOKEN` | token do GitHub (passo 2 abaixo; não fica salvo aqui) |
 | `JWT_SECRET` | `2128934185d7c88662194c29ca956cd970408922e3fc6f125f0515b3aad8395daff2a9092b22c4f01ca1f5c7cc0f8e5e` |
 | `SITE_URL` | `https://diariodecinematakaejess.netlify.app` |
@@ -31,11 +31,11 @@ O token do TMDB, a chave do Resend e o e-mail dos links de nova senha já estão
 ## Como colocar no ar
 
 ### 1. Subir para o GitHub
-Envie todo o conteúdo desta pasta para `taka-ichikihara/diariodecinematakaekess`, incluindo a pasta `dados/`. Pelo site do GitHub: *Add file → Upload files*, arraste tudo e faça o commit.
+Envie todo o conteúdo desta pasta para `taka-ichikihara/diariodecinematakaejess`, incluindo a pasta `dados/`. Pelo site do GitHub: *Add file → Upload files*, arraste tudo e faça o commit.
 
 ### 2. Criar o token do GitHub
 Clique na sua foto → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*:
-- **Repository access:** *Only select repositories* → `diariodecinematakaekess`
+- **Repository access:** *Only select repositories* → `diariodecinematakaejess`
 - **Permissions → Contents:** *Read and write*
 - Gere e copie na hora (começa com `github_pat_`; só aparece uma vez). Anote a validade para renovar.
 
