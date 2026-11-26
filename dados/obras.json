@@ -1,4 +1,147 @@
 {
   "versao": 1,
-  "obras": []
+  "obras": [
+    {
+      "id": "85c5887a-fc14-4915-9cb0-0e965915bc48",
+      "tipo": "filme",
+      "titulo": "Michael",
+      "titulo_original": "Michael",
+      "ano": 2026,
+      "tmdb_id": 936075,
+      "tmdb_tipo": "movie",
+      "duracao_min": 128,
+      "temporadas_total": null,
+      "episodios_total": null,
+      "status_serie": null,
+      "pais_origem": [
+        "US"
+      ],
+      "idioma_original": "en",
+      "poster": "https://image.tmdb.org/t/p/w500/gKWVxVJ5Q0JcQKj2Z8Hu5Qwo7s2.jpg",
+      "fundo": "https://image.tmdb.org/t/p/w1280/ufSwlnECLoUbBjPrFqEQcWBzHwc.jpg",
+      "sinopse": "A história da vida de Michael Jackson além da música, traçando sua jornada desde a descoberta de seu talento extraordinário como líder dos Jackson Five até o artista visionário cuja ambição criativa impulsionou uma busca implacável para se tornar o maior artista do mundo.",
+      "frase_marcante": null,
+      "generos": [
+        "Música",
+        "Drama"
+      ],
+      "subgeneros": [],
+      "plataforma": "Cinema",
+      "plataformas_sugeridas": [
+        "Amazon Prime Video",
+        "Claro tv+"
+      ],
+      "quem_escolheu": "jess",
+      "creditos": {
+        "autor": [
+          {
+            "nome": "John Logan",
+            "funcao": "Roteiro",
+            "tmdb_id": 932
+          }
+        ],
+        "baseado_em_livro": false,
+        "direcao": [
+          {
+            "nome": "Antoine Fuqua",
+            "tmdb_id": 20907
+          }
+        ],
+        "elenco": [
+          {
+            "nome": "Jaafar Jackson",
+            "personagem": "Michael",
+            "foto": "https://image.tmdb.org/t/p/w185/tVSzFjQxOrLOcvnzFto0772Q9Bw.jpg",
+            "tmdb_id": 3898497
+          },
+          {
+            "nome": "Colman Domingo",
+            "personagem": "Joseph Jackson",
+            "foto": "https://image.tmdb.org/t/p/w185/t0cgfvtA7Thxnrtj5baRi656zlc.jpg",
+            "tmdb_id": 91671
+          },
+          {
+            "nome": "Nia Long",
+            "personagem": "Katherine Jackson",
+            "foto": "https://image.tmdb.org/t/p/w185/heVQkCGKUuKKRjRJaZIBrEKGhYA.jpg",
+            "tmdb_id": 9781
+          },
+          {
+            "nome": "Juliano Krue Valdi",
+            "personagem": "Young Michael",
+            "foto": "https://image.tmdb.org/t/p/w185/1rQYmcxdPD1IwHpa78DcfVEu1EN.jpg",
+            "tmdb_id": 4487890
+          },
+          {
+            "nome": "KeiLyn Durrel Jones",
+            "personagem": "Bill Bray",
+            "foto": "https://image.tmdb.org/t/p/w185/4wDO3Zt9KJg9CARCEgjuVdhWa8x.jpg",
+            "tmdb_id": 1990676
+          },
+          {
+            "nome": "Miles Teller",
+            "personagem": "John Branca",
+            "foto": "https://image.tmdb.org/t/p/w185/kDf3sW3USjEBDQ3Ua7lbwOfwty6.jpg",
+            "tmdb_id": 996701
+          },
+          {
+            "nome": "Larenz Tate",
+            "personagem": "Berry Gordy",
+            "foto": "https://image.tmdb.org/t/p/w185/6BWajF1sbuwsvXHmdQDxP5MfZ5R.jpg",
+            "tmdb_id": 18291
+          },
+          {
+            "nome": "Laura Harrier",
+            "personagem": "Suzanne de Passe",
+            "foto": "https://image.tmdb.org/t/p/w185/hYS8z1DxP6jvsBNXMRALiSI3nhw.jpg",
+            "tmdb_id": 1606394
+          },
+          {
+            "nome": "Mike Myers",
+            "personagem": "Walter Yetnikoff",
+            "foto": "https://image.tmdb.org/t/p/w185/gjfDl52Kk02MPgUYFjs9bOy33OY.jpg",
+            "tmdb_id": 12073
+          },
+          {
+            "nome": "Kendrick Sampson",
+            "personagem": "Quincy Jones",
+            "foto": "https://image.tmdb.org/t/p/w185/AoZGTujNZEfabaXR5kUwmDUmxfe.jpg",
+            "tmdb_id": 1446825
+          },
+          {
+            "nome": "Trey Horton",
+            "personagem": "Marlon Jackson",
+            "foto": "https://image.tmdb.org/t/p/w185/bS5tAhkEYanomvhQURQTMnOjg79.jpg",
+            "tmdb_id": 2979365
+          },
+          {
+            "nome": "Rhyan Hill",
+            "personagem": "Tito Jackson",
+            "foto": "https://image.tmdb.org/t/p/w185/iPNBMJL9kKtUYmqJzbarQfQcPp4.jpg",
+            "tmdb_id": 2754193
+          }
+        ]
+      },
+      "notas": {
+        "take": 10,
+        "jess": 10,
+        "casal": 5
+      },
+      "comentarios": {
+        "take": "Gostei muito, lembrou minha infância quando eu escutava Michael e amei a fotografia e os efeitos cinematográficos.",
+        "jess": "Filme delicado muito bem protagonizado trilha sonora marcante e nostálgica um dos melhores se não o melhor filme biográfico que já assisti."
+      },
+      "temporadas": [],
+      "tags": [
+        "Favorito",
+        "Chorei"
+      ],
+      "criado_em": "2026-11-26T04:00:17.731Z",
+      "criado_por": "take",
+      "atualizado_em": "2026-11-26T04:00:17.731Z",
+      "atualizado_por": "take",
+      "excluido_em": null,
+      "excluido_por": null
+    }
+  ]
 }
