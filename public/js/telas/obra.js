@@ -72,12 +72,12 @@ export default async function obraTela(ctx) {
   const verTodos = elenco.length > 6 ? el('button', { class: 'btn sec', type: 'button', onclick: (e) => { tudo = !tudo; desenharElenco(); e.target.textContent = tudo ? 'Ver menos' : `Ver todos (${elenco.length})`; } }, `Ver todos (${elenco.length})`) : null;
 
   // ---------- Comentários ----------
-  const meuComentario = el('textarea', { class: 'entrada', rows: 2, placeholder: 'Escreva o que achou…', 'aria-label': 'Seu comentário', value: o.comentarios?.[eu] || '' });
+  const caixas = Object.fromEntries([eu, outro(eu)].map((quem) => [quem, el('textarea', { class: 'entrada', rows: 2, placeholder: quem === eu ? 'Escreva o que achou…' : `O que ${quem === 'jess' ? 'a Jess' : 'o Take'} achou…`, 'aria-label': quem === eu ? 'Seu comentário' : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`, value: o.comentarios?.[quem] || '' })]));
   const salvarComentario = el('button', { class: 'btn sec', type: 'button', onclick: (e) => ocupado(e.currentTarget, async () => {
-    o = await api.editarObra(o.id, { comentarios: { [eu]: meuComentario.value.trim() || null } });
+    o = await api.editarObra(o.id, { comentarios: { take: caixas.take.value.trim() || null, jess: caixas.jess.value.trim() || null } });
     guardarObra(o);
-    aviso('Comentário salvo.');
-  }) }, 'Salvar comentário');
+    aviso('Comentários salvos.');
+  }) }, 'Salvar comentários');
 
   // ---------- Créditos ----------
   const creditos = [];
@@ -140,8 +140,7 @@ export default async function obraTela(ctx) {
 
       el('section', { class: 'pilha g12' },
         el('h2', { class: 'h3' }, 'Comentários'),
-        o.comentarios?.[outro(eu)] ? el('div', { class: 'painel' }, el('div', { class: 'rot' }, `${nomeDe(outro(eu))} comentou`), el('p', { style: 'margin:8px 0 0' }, o.comentarios[outro(eu)])) : null,
-        el('label', { class: 'campo' }, el('span', {}, 'Seu comentário'), meuComentario),
+        [eu, outro(eu)].map((quem) => el('label', { class: 'campo' }, el('span', {}, quem === eu ? `Seu comentário, ${nomeDe(quem)}` : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`), caixas[quem])),
         el('div', {}, salvarComentario)),
 
       el('div', { class: 'linha', style: 'border-top:1px solid var(--linha);padding:24px 0 8px' },

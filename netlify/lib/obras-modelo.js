@@ -155,11 +155,10 @@ export function obraVazia(usuario) {
 
 /**
  * Aplica notas, comentários e temporadas.
- * Notas (Take, Jess e casal): qualquer um dos dois pode dar, porque quem está com o celular
- * preenche a dos dois. Comentário: cada um só edita o próprio.
+ * Notas (Take, Jess e casal) e comentários: qualquer um dos dois preenche os dois,
+ * porque quem está com o celular cadastra pelo casal.
  */
-export function aplicarNotas(obra, entrada, usuario) {
-  const eu = usuario.id;
+export function aplicarNotas(obra, entrada) {
 
   if (entrada.notas !== undefined) {
     if (!entrada.notas || typeof entrada.notas !== 'object') throw new HttpErro(400, 'Campo "notas" inválido.');
@@ -173,7 +172,6 @@ export function aplicarNotas(obra, entrada, usuario) {
     if (!entrada.comentarios || typeof entrada.comentarios !== 'object') throw new HttpErro(400, 'Campo "comentarios" inválido.');
     for (const [dono, valor] of Object.entries(entrada.comentarios)) {
       if (!(dono in obra.comentarios)) throw new HttpErro(400, `Comentário desconhecido: ${dono}.`);
-      if (dono !== eu) throw new HttpErro(403, 'Cada um edita só o próprio comentário.');
       obra.comentarios[dono] = texto(valor, 1000, 'comentario');
     }
   }

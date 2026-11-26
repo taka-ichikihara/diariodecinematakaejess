@@ -131,9 +131,11 @@ test('Jess dá a nota dela e muda a do casal; os dois editam ao mesmo tempo sem 
   assert.deepEqual(r.dados.obra.tags, ['Rever']);
 });
 
-test('Jess não edita o comentário do Take', async () => {
-  const r = await chamar(obras, 'PATCH', `/api/obras/${idFilme}`, { token: tokenJess, corpo: { comentarios: { take: 'mudei' } } });
-  assert.equal(r.status, 403);
+test('quem está com o celular pode escrever o comentário dos dois', async () => {
+  const r = await chamar(obras, 'PATCH', `/api/obras/${idFilme}`, { token: tokenJess, corpo: { comentarios: { take: 'Obra-prima!' } } });
+  assert.equal(r.status, 200);
+  assert.equal(r.dados.obra.comentarios.take, 'Obra-prima!');
+  assert.equal((await chamar(obras, 'PATCH', `/api/obras/${idFilme}`, { token: tokenJess, corpo: { comentarios: { fulano: 'x' } } })).status, 400);
 });
 
 test('a mesma obra do TMDB não entra duas vezes', async () => {

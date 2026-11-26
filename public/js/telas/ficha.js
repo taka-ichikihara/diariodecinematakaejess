@@ -31,7 +31,8 @@ export default async function ficha(ctx) {
     nTake: base.notas?.take ?? null,
     nJess: base.notas?.jess ?? null,
     casal: base.notas?.casal ?? null,
-    comentario: base.comentarios?.[eu] ?? '',
+    comTake: base.comentarios?.take ?? '',
+    comJess: base.comentarios?.jess ?? '',
     tags: [...(base.tags || [])],
     temporadas: (base.temporadas || []).map((t) => ({
       numero: t.numero, nome: t.nome ?? null, episodios: t.episodios ?? null,
@@ -80,7 +81,8 @@ export default async function ficha(ctx) {
 
   // Campos de texto
   const frase = el('textarea', { class: 'entrada', rows: 3, placeholder: 'A frase que mais marcou vocês…', 'aria-label': 'Frase marcante', style: 'font-size:19px', value: f.frase_marcante || '' });
-  const comentario = el('textarea', { class: 'entrada', rows: 2, placeholder: 'Uma frase sobre o que você achou', 'aria-label': 'Seu comentário', value: f.comentario || '' });
+  const caixaComentario = (quem) => el('textarea', { class: 'entrada', rows: 2, placeholder: quem === eu ? 'Uma frase sobre o que você achou' : `O que ${quem === 'jess' ? 'a Jess' : 'o Take'} achou (opcional)`, 'aria-label': quem === eu ? 'Seu comentário' : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`, value: (quem === 'take' ? f.comTake : f.comJess) || '' });
+  const comentarios = { [eu]: caixaComentario(eu), [outro(eu)]: caixaComentario(outro(eu)) };
   const campoTexto = (rotulo, valor, props = {}) => {
     const i = el(props.rows ? 'textarea' : 'input', { class: 'entrada', value: valor ?? '', ...props });
     return [el('label', { class: 'campo' }, el('span', {}, rotulo), i), i];
@@ -141,7 +143,7 @@ export default async function ficha(ctx) {
         elenco: f.creditos?.elenco || [],
       },
       notas: { take: f.nTake, jess: f.nJess, casal: f.casal },
-      comentarios: { [eu]: comentario.value.trim() || null },
+      comentarios: { take: comentarios.take.value.trim() || null, jess: comentarios.jess.value.trim() || null },
       temporadas: ['serie', 'dorama'].includes(f.tipo)
         ? f.temporadas.map((t) => ({ numero: t.numero, nome: t.nome, episodios: t.episodios, notas: { take: t.take, jess: t.jess, casal: t.casal } }))
         : [],
@@ -205,7 +207,9 @@ export default async function ficha(ctx) {
 
     el('section', { class: 'pilha g12' }, el('h2', { class: 'h3' }, 'Tags'), chipsTags, novaTag),
 
-    el('label', { class: 'pilha g12' }, el('h2', { class: 'h3' }, 'Seu comentário'), comentario),
+    [eu, outro(eu)].map((quem) => el('label', { class: 'pilha g12' },
+      el('h2', { class: 'h3' }, quem === eu ? `Seu comentário, ${nomeDe(quem)}` : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`),
+      comentarios[quem])),
 
     el('details', { class: 'mais', open: manual },
       el('summary', {}, 'Ficha completa'),
