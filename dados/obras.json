@@ -428,6 +428,207 @@
       "atualizado_por": "jess",
       "excluido_em": null,
       "excluido_por": null
+    },
+    {
+      "id": "4836d776-6f51-4f52-95fd-ca2d51db10af",
+      "tipo": "dorama",
+      "titulo": "Beijo Atrevido: Amor em TÓQUIO",
+      "titulo_original": "イタズラなKiss～Love in TOKYO",
+      "ano": 2013,
+      "tmdb_id": 64793,
+      "tmdb_tipo": "tv",
+      "duracao_min": 50,
+      "temporadas_total": 2,
+      "episodios_total": 32,
+      "status_serie": "finalizada",
+      "pais_origem": [
+        "JP"
+      ],
+      "idioma_original": "ja",
+      "poster": "https://image.tmdb.org/t/p/w500/8B1zhMZMPY07foZGFGpOr5piYCb.jpg",
+      "fundo": "https://image.tmdb.org/t/p/w1280/GcQzT417I57IlzFuRJ7dhxswcQ.jpg",
+      "sinopse": "Uma garota de aparência mediana e notas ruins vê um rapaz no primeiro dia de aula do Ensino Médio e se apaixona por ele. Kotoko (Miki Honoka) admira Naoki (Yuki Furukawa), o mais inteligente e bonito da escola, por 3 anos. Mas o destino os coloca juntos, morando na mesma casa, quando a casa de Kotoko é destruída por um acidente. Um amigo de infância do pai de Kotoko os convidam para morarem juntos com ele até que o pai consiga arrumar outra casa. Esse amigo, coincidentemente, é pai do Naoki. Será que morando na mesma casa, Kotoko conseguirá conquistar o frio Naoki ?",
+      "frase_marcante": null,
+      "generos": [
+        "Comédia",
+        "Drama"
+      ],
+      "subgeneros": [],
+      "plataforma": "Viki",
+      "plataformas_sugeridas": [
+        "Crunchyroll"
+      ],
+      "quem_escolheu": "jess",
+      "creditos": {
+        "autor": [
+          {
+            "nome": "Kaoru Tada",
+            "funcao": "Autor da HQ",
+            "tmdb_id": 1252868
+          }
+        ],
+        "baseado_em_livro": true,
+        "direcao": [
+          {
+            "nome": "Koto Nagata",
+            "tmdb_id": 1136039
+          },
+          {
+            "nome": "Masakazu Abe",
+            "tmdb_id": 1562584
+          },
+          {
+            "nome": "Koji Kawano",
+            "tmdb_id": 94159
+          }
+        ],
+        "elenco": [
+          {
+            "nome": "Honoka Yahagi",
+            "personagem": "Kotoko Aihara",
+            "foto": "https://image.tmdb.org/t/p/w185/hjVKJyKCbgctKfCEzAkPErSvEId.jpg",
+            "tmdb_id": 1268896
+          },
+          {
+            "nome": "Yuki Furukawa",
+            "personagem": "Naoki Irie",
+            "foto": "https://image.tmdb.org/t/p/w185/tLPm45dwSLKdkstBMtAXvvFgljn.jpg",
+            "tmdb_id": 1257073
+          },
+          {
+            "nome": "Yuki Yamada",
+            "personagem": "Kinnosuke Ikezawa",
+            "foto": "https://image.tmdb.org/t/p/w185/1oRe8UYddBYzyqAjlSwMTIFgg4K.jpg",
+            "tmdb_id": 1161474
+          },
+          {
+            "nome": "Nanami Fujimoto",
+            "personagem": "Jinko Komori",
+            "foto": "https://image.tmdb.org/t/p/w185/3LQhQxjKVRupQG5waWXHAV1z5qC.jpg",
+            "tmdb_id": 1297747
+          },
+          {
+            "nome": "Sogen Tanaka",
+            "personagem": "Odawara",
+            "foto": "https://image.tmdb.org/t/p/w185/mR0tm6e12MWVaukuZZHfdwM9dA.jpg",
+            "tmdb_id": 1564373
+          },
+          {
+            "nome": "Yuga Aizawa",
+            "personagem": "Yuki Irie",
+            "foto": "https://image.tmdb.org/t/p/w185/w6yuGzQkKjB1Ul7EV96sWFtirE7.jpg",
+            "tmdb_id": 2339380
+          },
+          {
+            "nome": "田中要次",
+            "personagem": "Shigeo Aihara",
+            "foto": "https://image.tmdb.org/t/p/w185/752oL9YrUumjrqbhdj4GNJ938x3.jpg",
+            "tmdb_id": 115659
+          },
+          {
+            "nome": "小浦一優",
+            "personagem": "Shigeki Irie",
+            "foto": "https://image.tmdb.org/t/p/w185/abwfF6yNnPg88R65oDcCvqxvFKL.jpg",
+            "tmdb_id": 1466100
+          },
+          {
+            "nome": "西村知美",
+            "personagem": "Noriko Irie",
+            "foto": "https://image.tmdb.org/t/p/w185/zbX5kaPfj0HXJIlxFbANuB4WVHt.jpg",
+            "tmdb_id": 1716216
+          },
+          {
+            "nome": "山谷花純",
+            "personagem": "Satomi Ishikawa",
+            "foto": "https://image.tmdb.org/t/p/w185/p1Sz0xWqoiStAjaZc5kIOqX7TcV.jpg",
+            "tmdb_id": 1195944
+          },
+          {
+            "nome": "森カンナ",
+            "personagem": "Yuko Matsumoto",
+            "foto": "https://image.tmdb.org/t/p/w185/8kXxQwwKbMHKJ6NiwazFiEC31xS.jpg",
+            "tmdb_id": 1241214
+          },
+          {
+            "nome": "加治将樹",
+            "personagem": "Sudo",
+            "foto": "https://image.tmdb.org/t/p/w185/i3D1s8i79cB1HSrcCcTEuag28sg.jpg",
+            "tmdb_id": 127304
+          }
+        ]
+      },
+      "notas": {
+        "take": 5,
+        "jess": 10,
+        "casal": 3
+      },
+      "comentarios": {
+        "take": "Dorama pra toda família, mas mostra a cultura machista do Japão mas é engraçado e a fotografia é bem feita e mostra lugares do Japão pra quem tem curiosidade de conhecer.",
+        "jess": "Um dorama engraçado, simples uma mocinha previsível porém muito obstinada e otimista.\nUm ponto de atenção ao melhor personagem coadjuvante Kinuske"
+      },
+      "temporadas": [
+        {
+          "numero": 1,
+          "nome": "Temporada 1",
+          "episodios": 16,
+          "notas": {
+            "take": 5,
+            "jess": 10,
+            "casal": 5
+          }
+        },
+        {
+          "numero": 2,
+          "nome": "Temporada 2",
+          "episodios": 16,
+          "notas": {
+            "take": 8,
+            "jess": 9,
+            "casal": 5
+          }
+        },
+        {
+          "numero": 3,
+          "nome": null,
+          "episodios": null,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        },
+        {
+          "numero": 4,
+          "nome": null,
+          "episodios": null,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        },
+        {
+          "numero": 5,
+          "nome": null,
+          "episodios": null,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        }
+      ],
+      "tags": [
+        "Engraçado",
+        "Fofo",
+        "Dorama raiz"
+      ],
+      "criado_em": "2026-11-26T04:30:35.529Z",
+      "criado_por": "jess",
+      "atualizado_em": "2026-11-26T04:30:35.529Z",
+      "atualizado_por": "jess",
+      "excluido_em": null,
+      "excluido_por": null
     }
   ]
 }
