@@ -772,6 +772,226 @@
       "atualizado_por": "jess",
       "excluido_em": null,
       "excluido_por": null
+    },
+    {
+      "id": "02a58930-2f34-4487-85ce-8e514e37f960",
+      "tipo": "serie",
+      "titulo": "The Nanny",
+      "titulo_original": "The Nanny",
+      "ano": 1993,
+      "tmdb_id": 2352,
+      "tmdb_tipo": "tv",
+      "duracao_min": 24,
+      "temporadas_total": 6,
+      "episodios_total": 144,
+      "status_serie": "finalizada",
+      "pais_origem": [
+        "US"
+      ],
+      "idioma_original": "en",
+      "poster": "https://image.tmdb.org/t/p/w500/4syShXMjaPAP3mG81ekhruv94sd.jpg",
+      "fundo": "https://image.tmdb.org/t/p/w1280/hCUOckGQ4WnYRoCPFSTdxxErnr7.jpg",
+      "sinopse": "Fran Fine é contratada para o cargo de babá na casa de um viúvo de Nova York. Ela precisa cuidar dos três filhos do produtor da Broadway Maxwell Sheffield, mas não tem nenhuma experiência neste tipo de trabalho.",
+      "frase_marcante": "Mr Sherfied!!!!...",
+      "generos": [
+        "Comédia",
+        "Família"
+      ],
+      "subgeneros": [],
+      "plataforma": "Amazon Prime Video",
+      "plataformas_sugeridas": [
+        "Amazon Prime Video",
+        "Claro video",
+        "HBO Max",
+        "Claro tv+",
+        "Sony One",
+        "Mercado Play"
+      ],
+      "quem_escolheu": "jess",
+      "creditos": {
+        "autor": [
+          {
+            "nome": "Fran Drescher",
+            "funcao": "Criação",
+            "tmdb_id": 53122
+          },
+          {
+            "nome": "Peter Marc Jacobson",
+            "funcao": "Criação",
+            "tmdb_id": 186807
+          }
+        ],
+        "baseado_em_livro": false,
+        "direcao": [
+          {
+            "nome": "Dorothy Lyman",
+            "tmdb_id": 19488
+          },
+          {
+            "nome": "Lee Shallat Chemel",
+            "tmdb_id": 1212922
+          },
+          {
+            "nome": "Peter Marc Jacobson",
+            "tmdb_id": 186807
+          }
+        ],
+        "elenco": [
+          {
+            "nome": "Fran Drescher",
+            "personagem": "Fran Fine",
+            "foto": "https://image.tmdb.org/t/p/w185/6IQlygYDyxuIRD5j9lPluknYoJp.jpg",
+            "tmdb_id": 53122
+          },
+          {
+            "nome": "Charles Shaughnessy",
+            "personagem": "Maxwell Sheffield",
+            "foto": "https://image.tmdb.org/t/p/w185/dTgLchpZE68noJYkgKa43QijGnL.jpg",
+            "tmdb_id": 63474
+          },
+          {
+            "nome": "Daniel Davis",
+            "personagem": "Niles",
+            "foto": "https://image.tmdb.org/t/p/w185/tzUjClFGhYDcTb2hYc8uk5oYfSs.jpg",
+            "tmdb_id": 177765
+          },
+          {
+            "nome": "Lauren Lane",
+            "personagem": "C.C. Babcock",
+            "foto": "https://image.tmdb.org/t/p/w185/8qgllyegMpr2msgu2sdgz8boOcb.jpg",
+            "tmdb_id": 79013
+          },
+          {
+            "nome": "Nicholle Tom",
+            "personagem": "Margaret Sheffield",
+            "foto": "https://image.tmdb.org/t/p/w185/wt0yMc6HE4BluslbJ7aHbAoAr3Y.jpg",
+            "tmdb_id": 35241
+          },
+          {
+            "nome": "Benjamin Salisbury",
+            "personagem": "Brighton Sheffield",
+            "foto": "https://image.tmdb.org/t/p/w185/dZPHtFfha9DoxiGaQ34hVTzD0It.jpg",
+            "tmdb_id": 76759
+          },
+          {
+            "nome": "Madeline Zima",
+            "personagem": "Grace Sheffield",
+            "foto": "https://image.tmdb.org/t/p/w185/6hmUs5Q1EETapn32yKNt3c3i1sn.jpg",
+            "tmdb_id": 84613
+          },
+          {
+            "nome": "Renée Taylor",
+            "personagem": "Sylvia Fine",
+            "foto": "https://image.tmdb.org/t/p/w185/XSPvLgklOxoTQZNso2sEsawQdU.jpg",
+            "tmdb_id": 56105
+          },
+          {
+            "nome": "Rachel Chagall",
+            "personagem": "Val Toriello",
+            "foto": "https://image.tmdb.org/t/p/w185/i85pCmOFCYvS376eshGj0vQAw0z.jpg",
+            "tmdb_id": 186806
+          },
+          {
+            "nome": "Ann Morgan Guilbert",
+            "personagem": "Yetta Rosenberg",
+            "foto": "https://image.tmdb.org/t/p/w185/fs0vzZPF62F9rJsMnodPKDo1bUk.jpg",
+            "tmdb_id": 151759
+          },
+          {
+            "nome": "Spalding Gray",
+            "personagem": "Dr. Miller",
+            "foto": "https://image.tmdb.org/t/p/w185/qmEBNepXpBuDnW3gdkY2sHeoGkq.jpg",
+            "tmdb_id": 8978
+          },
+          {
+            "nome": "Morty Drescher",
+            "personagem": "Stanley",
+            "tmdb_id": 1217888
+          }
+        ]
+      },
+      "notas": {
+        "take": 8,
+        "jess": 10,
+        "casal": 4
+      },
+      "comentarios": {
+        "take": "Totalmente nostálgico, para toda família. Apesar de ser para o público feminino adorei assistir com a minha esposa.",
+        "jess": "Uma personagem divertidissima com guarda-roupa totalmente essentrico uma série com tema simples onde não existe personagens bons ou ruins todos eles são cativantes a sua maneira.\nGosto de The Nanny porque ele traz o clima bom dos anos 90 a impressão que dá é que toda vez que dou play eu entro numa máquina do tempo."
+      },
+      "temporadas": [
+        {
+          "numero": 1,
+          "nome": "Temporada 1",
+          "episodios": 22,
+          "notas": {
+            "take": 8,
+            "jess": 10,
+            "casal": 4
+          }
+        },
+        {
+          "numero": 2,
+          "nome": "Temporada 2",
+          "episodios": 26,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        },
+        {
+          "numero": 3,
+          "nome": "Temporada 3",
+          "episodios": 26,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        },
+        {
+          "numero": 4,
+          "nome": "Temporada 4",
+          "episodios": 26,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        },
+        {
+          "numero": 5,
+          "nome": "Temporada 5",
+          "episodios": 23,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        },
+        {
+          "numero": 6,
+          "nome": "Temporada 6",
+          "episodios": 21,
+          "notas": {
+            "take": null,
+            "jess": null,
+            "casal": null
+          }
+        }
+      ],
+      "tags": [
+        "Divertido",
+        "Nostálgico",
+        "Cultura pop"
+      ],
+      "criado_em": "2026-11-26T04:43:14.634Z",
+      "criado_por": "jess",
+      "atualizado_em": "2026-11-26T04:43:14.634Z",
+      "atualizado_por": "jess",
+      "excluido_em": null,
+      "excluido_por": null
     }
   ]
 }
