@@ -629,6 +629,149 @@
       "atualizado_por": "jess",
       "excluido_em": null,
       "excluido_por": null
+    },
+    {
+      "id": "ea2b5102-6d57-487c-bbf3-621ca3179480",
+      "tipo": "animacao",
+      "titulo": "Ponyo - Uma Amizade que Veio do Mar",
+      "titulo_original": "崖の上のポニョ",
+      "ano": 2008,
+      "tmdb_id": 12429,
+      "tmdb_tipo": "movie",
+      "duracao_min": 100,
+      "temporadas_total": null,
+      "episodios_total": null,
+      "status_serie": null,
+      "pais_origem": [
+        "JP"
+      ],
+      "idioma_original": "ja",
+      "poster": "https://image.tmdb.org/t/p/w500/cvpsmNWc8nyePJMbyMc9X5lLN6L.jpg",
+      "fundo": "https://image.tmdb.org/t/p/w1280/1QmEcK0w2Ub4Hm094fHbZT8vA7o.jpg",
+      "sinopse": "Um garoto de 5 anos chamado Sosuke fica amigo de uma princesa peixinho-dourado chamada Ponyo, que quer desesperadamente virar humana.",
+      "frase_marcante": null,
+      "generos": [
+        "Animação",
+        "Fantasia",
+        "Família"
+      ],
+      "subgeneros": [],
+      "plataforma": "Netflix",
+      "plataformas_sugeridas": [
+        "Netflix"
+      ],
+      "quem_escolheu": "take",
+      "creditos": {
+        "autor": [
+          {
+            "nome": "Hayao Miyazaki",
+            "funcao": "Roteiro",
+            "tmdb_id": 608
+          }
+        ],
+        "baseado_em_livro": false,
+        "direcao": [
+          {
+            "nome": "Hayao Miyazaki",
+            "tmdb_id": 608
+          }
+        ],
+        "elenco": [
+          {
+            "nome": "Yuria Kozuki",
+            "personagem": "Ponyo (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/tCI0CLCBXFme17d8aiyc7oxiwlC.jpg",
+            "tmdb_id": 78346
+          },
+          {
+            "nome": "Hiroki Doi",
+            "personagem": "Sosuke (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/zWcRrhmnXjJosEhAp9KJUBICqSW.jpg",
+            "tmdb_id": 78347
+          },
+          {
+            "nome": "George Tokoro",
+            "personagem": "Fujimoto (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/bndtzl3ghsdYqjgGqsmp4oUtxtw.jpg",
+            "tmdb_id": 78348
+          },
+          {
+            "nome": "Tomoko Yamaguchi",
+            "personagem": "Risa (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/a6g8bSRKeKkFR7A1NP7mMTG3VSe.jpg",
+            "tmdb_id": 78349
+          },
+          {
+            "nome": "Yuki Amami",
+            "personagem": "Gran Mamare (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/h5OODF0k6lOomoA6T4BzyqFTcdL.jpg",
+            "tmdb_id": 78350
+          },
+          {
+            "nome": "Kazushige Nagashima",
+            "personagem": "Koichi (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/vfC3O4DPPXI5RWnUmne1w25uOJf.jpg",
+            "tmdb_id": 78351
+          },
+          {
+            "nome": "矢野顕子",
+            "personagem": "Ponyo's Sister (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/hvxKBkHN0ycCRR5agukqq0bgldL.jpg",
+            "tmdb_id": 78352
+          },
+          {
+            "nome": "羽鳥慎一",
+            "personagem": "Anchorman (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/hU5C3QKuzZH1kTeuPCgjYds6EXk.jpg",
+            "tmdb_id": 78353
+          },
+          {
+            "nome": "左時枝",
+            "personagem": "Kayo (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/fBWvSwfL8ur5TTREAndHnVfUsq8.jpg",
+            "tmdb_id": 78354
+          },
+          {
+            "nome": "Rumi Hiiragi",
+            "personagem": "Young Mother (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/nTKM4GgfkrZvAOFL55uhEuckt7M.jpg",
+            "tmdb_id": 19587
+          },
+          {
+            "nome": "奈良岡朋子",
+            "personagem": "Yoshie (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/yDm0C5VLUZ616Gg20d4aNsWYurO.jpg",
+            "tmdb_id": 78356
+          },
+          {
+            "nome": "Kazuko Yoshiyuki",
+            "personagem": "Toki (voz)",
+            "foto": "https://image.tmdb.org/t/p/w185/h0KkyuhxqTLVhfdrRK4E6bKNGB5.jpg",
+            "tmdb_id": 36074
+          }
+        ]
+      },
+      "notas": {
+        "take": 10,
+        "jess": 10,
+        "casal": 5
+      },
+      "comentarios": {
+        "take": "Ponyo tem forte impacto na minha vida porque assisti com a minha mãe,  e ver ela rindo a toa foi um sentimento muito forte.",
+        "jess": "Adoro a leveza e delicadeza de cada momento do filme ,filme que transmite um sentimento de nostalgia e trás um quentinho no coração quando vemos o com forte pode ser amizade pra una criança."
+      },
+      "temporadas": [],
+      "tags": [
+        "Melhor animação",
+        "Pra toda família",
+        "Engraçado"
+      ],
+      "criado_em": "2026-11-26T04:35:56.752Z",
+      "criado_por": "jess",
+      "atualizado_em": "2026-11-26T04:35:56.752Z",
+      "atualizado_por": "jess",
+      "excluido_em": null,
+      "excluido_por": null
     }
   ]
 }
