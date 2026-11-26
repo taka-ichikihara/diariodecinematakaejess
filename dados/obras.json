@@ -142,6 +142,141 @@
       "atualizado_por": "take",
       "excluido_em": null,
       "excluido_por": null
+    },
+    {
+      "id": "cb75a131-740e-4464-9f3d-b4a967e0b061",
+      "tipo": "filme",
+      "titulo": "A Hora da Estrela",
+      "titulo_original": "A Hora da Estrela",
+      "ano": 1986,
+      "tmdb_id": 42031,
+      "tmdb_tipo": "movie",
+      "duracao_min": 96,
+      "temporadas_total": null,
+      "episodios_total": null,
+      "status_serie": null,
+      "pais_origem": [
+        "BR"
+      ],
+      "idioma_original": "pt",
+      "poster": "https://image.tmdb.org/t/p/w500/zhQ0qZZN5Y8pbA38g0crOMJC5cF.jpg",
+      "fundo": "https://image.tmdb.org/t/p/w1280/nIKGIOYyOEm3UE31CAIpFUPh8Pr.jpg",
+      "sinopse": "Uma jovem nordestina datilógrafa encontra um namorado em São Paulo e sonha com a felicidade.",
+      "frase_marcante": "Me dá uma aspirina. (Essa frase é marcante pois a personagem demonstra dor profunda, que provavelmente não será curada com aspirina, é uma forma poética do espectador sentir a dor da personagem.",
+      "generos": [
+        "Drama"
+      ],
+      "subgeneros": [],
+      "plataforma": "Netflix",
+      "plataformas_sugeridas": [
+        "Netflix"
+      ],
+      "quem_escolheu": "jess",
+      "creditos": {
+        "autor": [
+          {
+            "nome": "Clarice Lispector",
+            "funcao": "Autor do livro",
+            "tmdb_id": 1081202
+          }
+        ],
+        "baseado_em_livro": true,
+        "direcao": [
+          {
+            "nome": "Suzana Amaral",
+            "tmdb_id": 1173933
+          }
+        ],
+        "elenco": [
+          {
+            "nome": "Marcélia Cartaxo",
+            "personagem": "Macabéa",
+            "foto": "https://image.tmdb.org/t/p/w185/ch8qtxE9oy9lwNzoksjnRCjfoEu.jpg",
+            "tmdb_id": 222991
+          },
+          {
+            "nome": "José Dumont",
+            "personagem": "Olímpico de Jesus",
+            "foto": "https://image.tmdb.org/t/p/w185/i4GyZyJYMBEoDLPkm1HxMLqEYud.jpg",
+            "tmdb_id": 55015
+          },
+          {
+            "nome": "Tamara Taxman",
+            "personagem": "Glória",
+            "foto": "https://image.tmdb.org/t/p/w185/2qh5crjzoKu8obQ4ihjrLG8MBXR.jpg",
+            "tmdb_id": 1081159
+          },
+          {
+            "nome": "Fernanda Montenegro",
+            "personagem": "Madame Carlota",
+            "foto": "https://image.tmdb.org/t/p/w185/bja0rn1BjAnA5Z5VbEvL2apvMT5.jpg",
+            "tmdb_id": 10055
+          },
+          {
+            "nome": "Umberto Magnani",
+            "personagem": "Seu Raimundo",
+            "foto": "https://image.tmdb.org/t/p/w185/ovLc8Vbr9XjnXNtZKgkiaBLP6gE.jpg",
+            "tmdb_id": 1179233
+          },
+          {
+            "nome": "Denoy de Oliveira",
+            "personagem": "Pereira",
+            "foto": "https://image.tmdb.org/t/p/w185/grzBjTho4W1tOrISf5yQKol6qke.jpg",
+            "tmdb_id": 1119635
+          },
+          {
+            "nome": "Lizette Negreiros",
+            "personagem": "Maria",
+            "foto": "https://image.tmdb.org/t/p/w185/e8lBkD1QfERJgVNzDvdek50fUng.jpg",
+            "tmdb_id": 4398347
+          },
+          {
+            "nome": "Sônia Guedes",
+            "personagem": "Joana",
+            "foto": "https://image.tmdb.org/t/p/w185/6Tzu3H8rk1odsRZhAkOuUJQBsxt.jpg",
+            "tmdb_id": 1167925
+          },
+          {
+            "nome": "Carlos Cambraia",
+            "personagem": null,
+            "tmdb_id": 1434192
+          },
+          {
+            "nome": "Cleide Queiroz",
+            "personagem": null,
+            "tmdb_id": 1695193
+          },
+          {
+            "nome": "Ednaldo Freire",
+            "personagem": null,
+            "tmdb_id": 1751692
+          },
+          {
+            "nome": "Elza Gonçalves",
+            "personagem": null,
+            "tmdb_id": 1748550
+          }
+        ]
+      },
+      "notas": {
+        "take": 8,
+        "jess": 9,
+        "casal": 5
+      },
+      "comentarios": {
+        "take": null,
+        "jess": null
+      },
+      "temporadas": [],
+      "tags": [
+        "emocionante"
+      ],
+      "criado_em": "2026-11-26T04:04:08.255Z",
+      "criado_por": "take",
+      "atualizado_em": "2026-11-26T04:04:08.255Z",
+      "atualizado_por": "take",
+      "excluido_em": null,
+      "excluido_por": null
     }
   ]
 }
