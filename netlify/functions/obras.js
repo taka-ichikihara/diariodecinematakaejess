@@ -1,4 +1,5 @@
-// CRUD de obras (filmes, séries, doramas e animações). Tudo exige login.
+// CRUD de obras (filmes, séries, doramas e animações).
+// Ver a lista e uma obra é público (vitrine aberta). Lixeira e qualquer alteração exigem login.
 //
 // GET    /api/obras                    → lista (sem as da lixeira)
 // GET    /api/obras?lixeira=1          → só as da lixeira
@@ -45,19 +46,25 @@ function descreverEdicao(entrada) {
 }
 
 export default rota(async (req) => {
-  const eu = await exigirUsuario(req);
   const { id, acao } = rotaDe(req);
   const url = new URL(req.url);
 
-  // ----- Leitura -----
+  // ----- Leitura (pública, exceto a lixeira) -----
   if (req.method === 'GET') {
-    const { dados } = await lerJSON(ARQ_OBRAS);
-    const obras = (dados ?? OBRAS_PADRAO).obras;
-    if (id) return json(200, { obra: acharObra({ obras }, id) });
     const lixeira = url.searchParams.get('lixeira') === '1';
+    if (lixeira) await exigirUsuario(req);
+    const { dados } = await lerJSON(ARQ_OBRAS, { cacheMs: 5_000 });
+    const obras = (dados ?? OBRAS_PADRAO).obras;
+    if (id) {
+      const obra = acharObra({ obras }, id);
+      if (obra.excluido_em) await exigirUsuario(req);
+      return json(200, { obra });
+    }
     const lista = obras.filter((o) => (lixeira ? o.excluido_em : !o.excluido_em));
     return json(200, { obras: lista, total: lista.length });
   }
+
+  const eu = await exigirUsuario(req);
 
   // ----- Criar -----
   if (req.method === 'POST' && !id) {

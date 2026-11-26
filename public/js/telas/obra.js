@@ -12,7 +12,8 @@ export default async function obraTela(ctx) {
   const obras = await carregarObras();
   let o = obras.find((x) => x.id === id);
   if (!o) { o = await api.obra(id); guardarObra(o); }
-  const eu = estado.eu.id;
+  const eu = estado.eu?.id || null;
+  const logado = Boolean(eu);
   ctx.titulo = o.titulo;
   ctx.layout.ativo = o.tipo;
 
@@ -49,7 +50,7 @@ export default async function obraTela(ctx) {
     return el('section', { class: 'pilha g12' },
       el('div', { class: 'linha', style: 'justify-content:space-between' },
         el('h2', { class: 'h3' }, 'Temporada a temporada'),
-        el('a', { class: 'claro', href: `#/editar/${o.id}`, style: 'font-size:15px' }, 'Dar notas')),
+        logado ? el('a', { class: 'claro', href: `#/editar/${o.id}`, style: 'font-size:15px' }, 'Dar notas') : null),
       grafico,
       el('div', {}, todas.map((t) => el('div', { class: 'temporada' },
         el('span', { class: 'tn' }, `T${t.numero}`),
@@ -72,7 +73,8 @@ export default async function obraTela(ctx) {
   const verTodos = elenco.length > 6 ? el('button', { class: 'btn sec', type: 'button', onclick: (e) => { tudo = !tudo; desenharElenco(); e.target.textContent = tudo ? 'Ver menos' : `Ver todos (${elenco.length})`; } }, `Ver todos (${elenco.length})`) : null;
 
   // ---------- Comentários ----------
-  const caixas = Object.fromEntries([eu, outro(eu)].map((quem) => [quem, el('textarea', { class: 'entrada', rows: 2, placeholder: quem === eu ? 'Escreva o que achou…' : `O que ${quem === 'jess' ? 'a Jess' : 'o Take'} achou…`, 'aria-label': quem === eu ? 'Seu comentário' : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`, value: o.comentarios?.[quem] || '' })]));
+  const ordemPessoas = logado ? [eu, outro(eu)] : ['take', 'jess'];
+  const caixas = Object.fromEntries(ordemPessoas.map((quem) => [quem, el('textarea', { class: 'entrada', rows: 2, placeholder: quem === eu ? 'Escreva o que achou…' : `O que ${quem === 'jess' ? 'a Jess' : 'o Take'} achou…`, 'aria-label': quem === eu ? 'Seu comentário' : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`, value: o.comentarios?.[quem] || '' })]));
   const salvarComentario = el('button', { class: 'btn sec', type: 'button', onclick: (e) => ocupado(e.currentTarget, async () => {
     o = await api.editarObra(o.id, { comentarios: { take: caixas.take.value.trim() || null, jess: caixas.jess.value.trim() || null } });
     guardarObra(o);
@@ -116,8 +118,8 @@ export default async function obraTela(ctx) {
 
       placarBox,
 
-      // Nota rápida
-      el('details', { class: 'mais', open: !o.notas.take || !o.notas.jess },
+      // Nota rápida (só para quem está logado)
+      !logado ? null : el('details', { class: 'mais', open: !o.notas.take || !o.notas.jess },
         el('summary', {}, o.notas.take && o.notas.jess ? 'Mudar as notas' : 'Dar as notas'),
         el('div', { class: 'pilha g16', style: 'padding-bottom:8px' },
           [eu, outro(eu)].map((quem) => [
@@ -138,14 +140,20 @@ export default async function obraTela(ctx) {
         el('div', { class: 'linha', style: 'justify-content:space-between' }, el('h2', { class: 'h3' }, o.tipo === 'animacao' ? 'Vozes' : 'Elenco'), verTodos),
         caixaElenco) : null,
 
-      el('section', { class: 'pilha g12' },
-        el('h2', { class: 'h3' }, 'Comentários'),
-        [eu, outro(eu)].map((quem) => el('label', { class: 'campo' }, el('span', {}, quem === eu ? `Seu comentário, ${nomeDe(quem)}` : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`), caixas[quem])),
-        el('div', {}, salvarComentario)),
+      logado
+        ? el('section', { class: 'pilha g12' },
+          el('h2', { class: 'h3' }, 'Comentários'),
+          ordemPessoas.map((quem) => el('label', { class: 'campo' }, el('span', {}, quem === eu ? `Seu comentário, ${nomeDe(quem)}` : `Comentário ${quem === 'jess' ? 'da Jess' : 'do Take'}`), caixas[quem])),
+          el('div', {}, salvarComentario))
+        : (o.comentarios?.take || o.comentarios?.jess)
+          ? el('section', { class: 'pilha g12' },
+            el('h2', { class: 'h3' }, 'Comentários'),
+            ordemPessoas.filter((q) => o.comentarios?.[q]).map((q) => el('div', { class: 'painel' }, el('div', { class: 'rot' }, `${nomeDe(q)} comentou`), el('p', { style: 'margin:8px 0 0' }, o.comentarios[q]))))
+          : null,
 
-      el('div', { class: 'linha', style: 'border-top:1px solid var(--linha);padding:24px 0 8px' },
+      logado ? el('div', { class: 'linha', style: 'border-top:1px solid var(--linha);padding:24px 0 8px' },
         el('a', { class: 'btn', href: `#/editar/${o.id}` }, icone('lapis', 18), 'Editar ficha e notas'),
-        excluir)));
+        excluir) : null));
 
   // Botão voltar sobre a capa
   raiz.prepend(el('a', { class: 'btn-ico so-cel', href: '#/', 'aria-label': 'Voltar', style: 'position:absolute;top:12px;left:16px;z-index:6;background:#000', onclick: (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } } }, icone('voltar', 20)));

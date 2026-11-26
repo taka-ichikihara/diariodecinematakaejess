@@ -80,6 +80,7 @@ Clique na sua foto → *Settings* → *Developer settings* → *Personal access 
   - série animada e anime → série
 - **Notas:** Take e Jess de 1 a 10. Casal de 0,5 a 5 estrelas: tocar na estrela marca cheia, tocar de novo marca meia, mais uma vez limpa.
 - **Notas e comentários:** quem estiver com o celular preenche os dos dois (Take, Jess e casal). Na tela, o de quem está logado vem em cima.
+- **Vitrine aberta:** sem entrar, qualquer pessoa com o link vê o Início, as seções, as obras, as pessoas e o dashboard. Cadastrar, editar, dar nota, comentar, ver a lixeira, a conta e o painel exige login.
 - **Séries e doramas:** as mesmas 3 notas, para a série inteira e por temporada.
 - **Autor:** se a obra é baseada em livro ou HQ, aparece o autor; senão, o roteiro (filmes) ou a criação (séries).
 - **Data de cadastro:** é salva, mas não aparece. Só serve para a fileira "Adicionados por último".

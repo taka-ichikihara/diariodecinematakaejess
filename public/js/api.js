@@ -14,7 +14,10 @@ async function chamar(metodo, caminho, corpo) {
   if (sessao.token) headers.authorization = `Bearer ${sessao.token}`;
   const resp = await fetch(caminho, { method: metodo, headers, body: corpo === undefined ? undefined : JSON.stringify(corpo) });
   const dados = await resp.json().catch(() => ({}));
-  if (resp.status === 401 && caminho !== '/api/login') sessao.sair();
+  if (resp.status === 401 && caminho !== '/api/login') {
+    sessao.sair();
+    window.dispatchEvent(new CustomEvent('sessao-expirada'));
+  }
   if (!resp.ok) {
     const erro = new Error(dados.erro || `Erro ${resp.status}`);
     erro.status = resp.status;

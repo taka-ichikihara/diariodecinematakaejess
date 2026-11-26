@@ -19,6 +19,9 @@ const ROTAS = [
   [/^login$/, 'login'],
 ];
 
+// Telas que visitantes (sem login) podem ver
+const PUBLICAS = new Set(['inicio', 'secao', 'obra', 'pessoa', 'dashboard', 'login']);
+
 const MENU = [
   ['Filmes', '#/secao/filme', 'filme'],
   ['Séries', '#/secao/serie', 'serie'],
@@ -38,18 +41,19 @@ function topo({ sobre, ativo }) {
     el('nav', { class: 'menu', 'aria-label': 'Seções' }, MENU.map(([t, h, id]) => el('a', { href: h, class: ativo === id ? 'ativo' : '' }, t))),
     el('div', { class: 'acoes-topo' },
       el('a', { class: 'btn-ico', href: '#/secao/todos', 'aria-label': 'Buscar no diário' }, icone('busca', 20)),
-      el('a', { class: 'btn so-pc', href: '#/adicionar' }, '+ Adicionar'),
+      eu ? el('a', { class: 'btn so-pc', href: '#/adicionar' }, '+ Adicionar') : el('a', { class: 'btn', href: '#/login' }, 'Entrar'),
       eu ? el('a', { class: 'btn-ico so-pc', href: '#/conta', 'aria-label': 'Minha conta', style: 'background:#fff;color:#000;font-family:var(--titulo);font-weight:800;border-color:#fff' }, iniciais(eu.nome)) : null));
 }
 
 function abas(ativo) {
   const a = (id, href, rotulo, ico) => el('a', { href, class: ativo === id ? 'ativo' : '' }, icone(ico), rotulo);
+  const logado = Boolean(estado.eu);
   return el('nav', { class: 'abas', 'aria-label': 'Navegação principal' },
     a('inicio', '#/', 'Início', 'casa'),
     a('colecao', '#/secao/todos', 'Coleção', 'grade'),
-    el('a', { class: 'mais', href: '#/adicionar', 'aria-label': 'Adicionar obra' }, icone('mais', 26)),
+    el('a', { class: 'mais', href: logado ? '#/adicionar' : '#/login', 'aria-label': logado ? 'Adicionar obra' : 'Entrar para adicionar' }, icone('mais', 26)),
     a('dashboard', '#/dashboard', 'Dashboard', 'grafico'),
-    a('conta', '#/conta', 'Conta', 'pessoa'));
+    logado ? a('conta', '#/conta', 'Conta', 'pessoa') : a('login', '#/login', 'Entrar', 'pessoa'));
 }
 
 async function render() {
@@ -66,10 +70,11 @@ async function render() {
   }
   if (!nome) { location.replace('#/'); return; }
 
-  if (nome !== 'login') {
-    if (!sessao.token) { location.replace('#/login'); return; }
-    try { await garantirEu(); } catch { location.replace('#/login'); return; }
+  // Logado: carrega a conta. Visitante: só pode ver as telas públicas.
+  if (sessao.token && !estado.eu) {
+    try { await garantirEu(); } catch { /* sessão inválida: segue como visitante */ }
   }
+  if (!estado.eu && !PUBLICAS.has(nome)) { location.replace('#/login'); return; }
 
   const ctx = {
     params,
@@ -103,4 +108,5 @@ async function render() {
 }
 
 window.addEventListener('hashchange', render);
+window.addEventListener('sessao-expirada', () => { estado.eu = null; });
 render();

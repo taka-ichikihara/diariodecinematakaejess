@@ -63,11 +63,11 @@ test('login certo devolve token e conta, sem o hash da senha', async () => {
   tokenJess = (await chamar(login, 'POST', '/api/login', { corpo: { email: 'jess@teste.com', senha: 'senha-da-jess' } })).dados.token;
 });
 
-test('sem login, as obras ficam fechadas', async () => {
-  const r = await chamar(obras, 'GET', '/api/obras');
-  assert.equal(r.status, 401);
-  const r2 = await chamar(obras, 'GET', '/api/obras', { token: 'token.falso.aqui' });
-  assert.equal(r2.status, 401);
+test('sem login: dá para ver a vitrine, mas não mexer nem ver a lixeira', async () => {
+  assert.equal((await chamar(obras, 'GET', '/api/obras')).status, 200);
+  assert.equal((await chamar(obras, 'GET', '/api/obras?lixeira=1')).status, 401);
+  assert.equal((await chamar(obras, 'POST', '/api/obras', { corpo: { titulo: 'X' } })).status, 401);
+  assert.equal((await chamar(obras, 'POST', '/api/obras', { token: 'token.falso.aqui', corpo: { titulo: 'X' } })).status, 401);
 });
 
 test('me devolve e atualiza o perfil', async () => {
@@ -182,6 +182,7 @@ test('lixeira: mover, sumir da lista, restaurar e apagar de vez', async () => {
   await chamar(obras, 'DELETE', `/api/obras/${idSerie}`, { token: tokenJess });
   assert.equal((await chamar(obras, 'DELETE', `/api/obras/${idSerie}?definitivo=1`, { token: tokenJess })).status, 200);
   assert.equal((await chamar(obras, 'GET', `/api/obras/${idSerie}`, { token: tokenJess })).status, 404);
+  assert.equal((await chamar(obras, 'PATCH', `/api/obras/${idFilme}`, { corpo: { notas: { take: 1 } } })).status, 401, 'visitante não edita');
 });
 
 test('cada alteração fica gravada no arquivo JSON', async () => {

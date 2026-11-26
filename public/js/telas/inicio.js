@@ -10,10 +10,11 @@ export default async function inicio(ctx) {
   ctx.layout.topo = 'sobre';
   ctx.layout.aba = 'inicio';
   const obras = await carregarObras();
-  const eu = estado.eu.id;
+  const eu = estado.eu?.id || null;
 
   if (!obras.length) {
     ctx.layout.topo = 'normal';
+    if (!eu) return el('div', { class: 'vazio-box', style: 'min-height:70vh;justify-content:center' }, el('h1', { class: 'h1', style: 'font-size:clamp(36px,7vw,64px)' }, 'O diário ainda está vazio'), el('a', { class: 'btn grande', href: '#/login' }, 'Entrar'));
     return el('div', { class: 'vazio-box', style: 'min-height:70vh;justify-content:center' },
       el('h1', { class: 'h1', style: 'font-size:clamp(36px,7vw,64px)' }, 'O diário está vazio'),
       el('p', { class: 'claro', style: 'max-width:440px;margin:0' }, 'Adicionem o primeiro filme, série, dorama ou animação. Ou colem uma lista inteira de uma vez.'),
@@ -29,8 +30,8 @@ export default async function inicio(ctx) {
 
   // ---------- Fileiras ----------
   const recentes = obras.slice().sort((a, b) => (b.criado_em || '').localeCompare(a.criado_em || ''));
-  const faltaMinha = recentes.filter((o) => o.notas[eu] === null || o.notas[eu] === undefined);
-  const faltaOutro = recentes.filter((o) => o.notas[eu] && (o.notas[outro(eu)] === null || o.notas[outro(eu)] === undefined));
+  const faltaMinha = eu ? recentes.filter((o) => o.notas[eu] === null || o.notas[eu] === undefined) : [];
+  const faltaOutro = eu ? recentes.filter((o) => o.notas[eu] && (o.notas[outro(eu)] === null || o.notas[outro(eu)] === undefined)) : [];
   const dividiu = obras.filter((o) => o.notas.take && o.notas.jess && Math.abs(o.notas.take - o.notas.jess) >= 3)
     .sort((a, b) => Math.abs(b.notas.take - b.notas.jess) - Math.abs(a.notas.take - a.notas.jess));
   const rever = obras.filter((o) => o.tags?.includes('Rever')).sort(porMelhores);

@@ -1,11 +1,14 @@
 import { api, sessao } from '../api.js';
-import { estado } from '../estado.js';
+import { estado, garantirEu } from '../estado.js';
 import { el, ocupado, aviso } from '../util.js';
 
 export default async function login(ctx) {
   ctx.layout.topo = 'nenhum';
   ctx.titulo = 'Entrar';
-  if (sessao.token && estado.eu) { location.replace('#/'); return el('div'); }
+  // Já está logado (ex.: atalho salvo em #/login)? Vai direto para o Início.
+  if (sessao.token) {
+    try { await garantirEu(); location.replace('#/'); return el('div'); } catch { /* sessão inválida: mostra o login */ }
+  }
 
   const email = el('input', { class: 'entrada', type: 'email', id: 'l-email', autocomplete: 'username', required: true, inputmode: 'email' });
   const senha = el('input', { class: 'entrada', type: 'password', id: 'l-senha', autocomplete: 'current-password', required: true });
@@ -19,7 +22,7 @@ export default async function login(ctx) {
       try {
         estado.eu = await api.login(email.value, senha.value);
         estado.obras = null;
-        location.hash = '#/';
+        location.replace('#/');
       } catch (erro) { msg.textContent = erro.message; }
     });
   } },
@@ -50,5 +53,6 @@ export default async function login(ctx) {
       el('div', { style: 'line-height:1' },
         el('div', { style: 'font-family:var(--titulo);font-weight:900;font-size:clamp(36px,9vw,52px);letter-spacing:-.03em' }, 'DIÁRIO DE CINEMA'),
         el('div', { class: 'claro', style: 'letter-spacing:.3em;font-size:14px;margin-top:10px' }, 'TAKA & JESS')),
-      form, linkEsqueci, esqueci));
+      form, linkEsqueci, esqueci,
+      el('a', { href: '#/', class: 'claro', style: 'text-align:center;padding:8px' }, '← Ver o diário sem entrar')));
 }
