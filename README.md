@@ -17,9 +17,9 @@ Em *Site configuration → Environment variables*:
 
 | Variável | Valor |
 |---|---|
-| `GITHUB_REPO_DADOS` | `taka-ichikihara/diariodecinematakaejess` |
+| `GITHUB_REPO_DADOS` | `` |
 | `GITHUB_TOKEN` | token do GitHub (passo 2 abaixo; não fica salvo aqui) |
-| `JWT_SECRET` | `2128934185d7c88662194c29ca956cd970408922e3fc6f125f0515b3aad8395daff2a9092b22c4f01ca1f5c7cc0f8e5e` |
+| `JWT_SECRET` | `` |
 | `SITE_URL` | `https://diariodecinematakaejess.netlify.app` |
 
 O token do TMDB, a chave do Resend e o e-mail dos links de nova senha já estão no painel de admin, criptografados em `dados/config.json`. Não precisa colocar no Netlify.
